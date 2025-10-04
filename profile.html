@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AsitPvp - Profil</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0e1420;
+      color: #e0e0e0;
+    }
+    header {
+      background-color: #1a2332;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+    header .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #66b0f9;
+    }
+    nav a {
+      color: #e0e0e0;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: #66b0f9;
+      text-shadow: 0 0 5px #66b0f9;
+    }
+    .server-info {
+      background: #121c2f;
+      padding: 12px;
+      text-align: center;
+      font-size: 14px;
+    }
+    .server-info button {
+      background: #66b0f9;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      color: #000;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 30px;
+      background-color: #161b2e;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    }
+    .profile-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+    .profile-header img {
+      border-radius: 50%;
+      width: 80px;
+      height: 80px;
+      border: 3px solid #66b0f9;
+    }
+    .profile-info div {
+      margin: 10px 0;
+    }
+    .section {
+      margin-top: 40px;
+    }
+    .section h3 {
+      border-bottom: 2px solid #2d3c5b;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+      color: #66b0f9;
+    }
+    .empty-data {
+      font-style: italic;
+      color: #888;
+      padding-left: 10px;
+    }
+    .card {
+      background-color: #1d263a;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    .card:hover {
+      background-color: #253148;
+    }
+    footer {
+      margin-top: 60px;
+      background: #101822;
+      padding: 30px;
+      text-align: center;
+      font-size: 13px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">AsitPvp</div>
+    <nav>
+      <a href="#">Anasayfa</a>
+      <a href="#">Mağaza</a>
+      <a href="#">Yardım</a>
+      <a href="#">Destek</a>
+      <a href="#">Profil</a>
+    </nav>
+  </header>
+
+  <div class="server-info">
+    🚀 <strong>97</strong> oyuncu aktif - IP: <strong>play.atlasnetwork.net</strong>
+    <button onclick="navigator.clipboard.writeText('play.atlasnetwork.net')">Sunucu IP Kopyala</button>
+  </div>
+
+  <div class="container">
+    <div class="profile-header">
+      <div>
+        <h2>motorcu_1991</h2>
+        <p>Yetki: Oyuncu</p>
+      </div>
+      <img src="https://mc-heads.net/avatar/motorcu_1991" alt="Profil Resmi">
+    </div>
+
+    <div class="profile-info">
+      <div><strong>Kullanıcı Adı:</strong> motorcu_1991</div>
+      <div><strong>E-Posta:</strong> spixsomc@gmail.com</div>
+      <div><strong>Kredi Bakiyesi:</strong> <span style="color: #ff5555">0 Kredi</span></div>
+      <div><strong>Kayıt Tarihi:</strong> 4 Tem 2025 11:53</div>
+    </div>
+
+    <div class="section">
+      <h3>Destek Talepleri</h3>
+      <div class="card empty-data">Veri bulunamadı!</div>
+    </div>
+
+    <div class="section">
+      <h3>Siparişler</h3>
+      <div class="card empty-data">Veri bulunamadı!</div>
+    </div>
+
+    <div class="section">
+      <h3>Kredi Geçmişi</h3>
+      <div class="card empty-data">Veri bulunamadı!</div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Bu yazıyı yönetim paneli üzerinden değiştirebilirsiniz.</p>
+    <p>© 2025 AtlasNetwork - Mojang ile bağlantılı değildir.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<div class="atlas-header">
+  <h1>🌌 AsitPvp</h1>
+  <nav class="atlas-nav">
+    <a href="index (1).html">Anasayfa</a>
+    <a href="magaza.html">Mağaza</a>
+    <a href="#">Destek</a>
+    <a href="#">Profil</a>
+    <a href="application.html">Yetkili Başvuru</a>
+  </nav>
+</div>
+
+<div class="section-box glassy">
+  <h2 class="title">🧩 Yetkili Başvuru Formu</h2>
+  <form id="basvuru-form" class="form-grid">
+    <div class="form-group">
+      <label>Adınız</label>
+      <input type="text" placeholder="Adınızı giriniz" required>
+    </div>
+    <div class="form-group">
+      <label>Yaşınız</label>
+      <input type="number" placeholder="Yaşınızı giriniz" required>
+    </div>
+    <div class="form-group">
+      <label>Daha Önce Yetkili Oldunuz mu?</label>
+      <textarea placeholder="Hangi sunucularda olduğunuzu yazınız" required></textarea>
+    </div>
+    <div class="form-group">
+      <label>Seçmek İstediğiniz Yetki</label>
+      <select required>
+        <option value="rehber">Rehber</option>
+        <option value="aac">AAC</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Yetki Tecrübeleriniz</label>
+      <textarea placeholder="Bu yetkideki deneyimlerinizi yazınız" required></textarea>
+    </div>
+    <div class="form-group">
+      <label>Neden AtlasNetwork?</label>
+      <textarea placeholder="AtlasNetwork'e neden başvuruyorsunuz?" required></textarea>
+    </div>
+    <div class="form-group">
+      <label>Telefon Numaranız (WhatsApp)</label>
+      <input type="tel" placeholder="05xx xxx xx xx" required>
+    </div>
+    <button type="submit" class="btn-submit">🚀 Başvuruyu Gönder</button>
+  </form>
+  <div id="basvuru-basarili">🎉 Başvurunuz başarıyla alındı!</div>
+</div>
+
+<script>
+  const form = document.getElementById("basvuru-form");
+  const bilgi = document.getElementById("basvuru-basarili");
+  bilgi.style.display = "none";
+
+  if (localStorage.getItem("atlas_basvuru_yapildi") === "true") {
+    form.style.display = "none";
+    bilgi.style.display = "block";
+    bilgi.innerText = "Başvuru daha önce yapıldı.";
+  }
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    localStorage.setItem("atlas_basvuru_yapildi", "true");
+    bilgi.style.display = "block";
+    bilgi.innerText = "🎉 Başvurunuz başarıyla alındı!";
+    form.style.display = "none";
+  });
+</script>
+
+<style>
+  body {
+    background: radial-gradient(circle at center, #001f3f 0%, #000000 100%);
+    color: #f0f0f0;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+  .atlas-header {
+    background: rgba(0,0,0,0.9);
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid #00bfff;
+    box-shadow: 0 2px 10px #007BFF44;
+  }
+  .atlas-header h1 {
+    color: #00bfff;
+    margin: 0;
+    font-size: 40px;
+    text-shadow: 0 0 10px #00bfff;
+  }
+  .atlas-nav {
+    margin-top: 10px;
+  }
+  .atlas-nav a {
+    color: #ddd;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    transition: all 0.3s;
+  }
+  .atlas-nav a:hover {
+    color: #00ffff;
+    text-shadow: 0 0 8px #00ffff;
+  }
+  .section-box.glassy {
+    max-width: 750px;
+    margin: 40px auto;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 0 20px rgba(0, 123, 255, 0.3);
+    border: 1px solid #00bfff33;
+  }
+  .title {
+    text-align: center;
+    font-size: 30px;
+    color: #00bfff;
+    margin-bottom: 25px;
+    text-shadow: 0 0 6px #00bfff;
+  }
+  .form-grid {
+    display: grid;
+    gap: 18px;
+  }
+  .form-group label {
+    margin-bottom: 6px;
+    font-weight: bold;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    padding: 14px;
+    border-radius: 8px;
+    border: none;
+    font-size: 15px;
+    background: #111;
+    color: #fff;
+    box-shadow: inset 0 0 5px #00bfff55;
+  }
+  .btn-submit {
+    background-color: #00bfff;
+    color: #000;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    transition: all 0.3s;
+    box-shadow: 0 0 10px #00bfff99;
+  }
+  .btn-submit:hover {
+    background-color: #00ffff;
+    box-shadow: 0 0 15px #00ffffaa;
+    transform: scale(1.02);
+  }
+  #basvuru-basarili {
+    margin-top: 20px;
+    color: #00ffcc;
+    font-weight: bold;
+    display: none;
+    text-align: center;
+    font-size: 18px;
+    text-shadow: 0 0 5px #00ffaa;
+  }
+</style>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>AsitPvp - Giriş Yap</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #0f1624;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #66b0f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-box {
+      background-color: #121c2f;
+      padding: 40px 50px;
+      border-radius: 15px;
+      box-shadow: 0 0 25px #0666f9;
+      width: 320px;
+      text-align: center;
+    }
+    .login-box h2 {
+      margin-bottom: 30px;
+      font-weight: 600;
+      color: #66b0f9;
+    }
+    .login-box label {
+      display: block;
+      text-align: left;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #7fb1f8;
+    }
+    .login-box input[type="text"],
+    .login-box input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 20px;
+      font-size: 14px;
+      outline: none;
+      box-sizing: border-box;
+    }
+    .login-box input[type="text"]::placeholder,
+    .login-box input[type="password"]::placeholder {
+      color: #999;
+    }
+    .login-box button {
+      width: 100%;
+      background-color: #33b2ff;
+      color: black;
+      font-weight: 700;
+      border: none;
+      padding: 12px 0;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .login-box button:hover {
+      background-color: #1a8ce0;
+    }
+    #message {
+      margin-top: 15px;
+      font-weight: 600;
+      color: #f33;
+      min-height: 20px;
+    }
+    .link {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #66b0f9;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .link:hover {
+      color: #33b2ff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-box">
+    <h2>Giriş Yap</h2>
+    <form id="loginForm">
+      <label for="username">Minecraft Kullanıcı Adı</label>
+      <input type="text" id="username" placeholder="Minecraft kullanıcı adınız" required />
+      
+      <label for="password">Şifre</label>
+      <input type="password" id="password" placeholder="Şifreniz" required />
+      
+      <button type="submit">Giriş Yap</button>
+    </form>
+    <div id="message"></div>
+    <div class="link" onclick="window.location.href='register.html'">Hesabın yok mu? Kayıt Ol</div>
+  </div>
+
+<script>
+  const form = document.getElementById('loginForm');
+  const message = document.getElementById('message');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    message.textContent = '';
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value.trim();
+
+    try {
+      const res = await fetch('http://localhost:3000/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+      const data = await res.json();
+
+      if(res.ok) {
+        message.style.color = '#6f6';
+        message.textContent = 'Giriş başarılı! Profil yeni sekmede açılıyor...';
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('username', data.user.username);
+        setTimeout(() => {
+          window.open('profile.html?username=' + encodeURIComponent(username), '_blank');
+        }, 1500);
+      } else {
+        message.style.color = '#f33';
+        message.textContent = data.error || 'Girişte hata oluştu.';
+      }
+    } catch {
+      message.style.color = '#f33';
+      message.textContent = 'Sunucuya bağlanılamıyor.';
+    }
+  });
+</script>
+
+</body>
+</html>

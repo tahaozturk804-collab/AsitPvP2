@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AsitPvp Yönetici Paneli</title>
+<style>
+:root {
+  --bg: #0f1624;
+  --card: #1a2c4b;
+  --accent: #00ffff;
+  --text: #fff;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Segoe UI',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+.login-page, .panel-page{
+  display:none;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+.login-page.active, .panel-page.active{
+  display:flex;
+}
+.login-box{
+  background:var(--card);
+  padding:30px;
+  border-radius:10px;
+  text-align:center;
+  box-shadow:0 0 10px var(--accent);
+}
+.login-box input{
+  padding:10px;
+  margin:10px 0;
+  width:100%;
+  border:none;
+  border-radius:5px;
+}
+.btn{
+  background:var(--accent);
+  color:#000;
+  padding:10px 20px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  margin-top:10px;
+}
+.btn:hover{background:#55f;}
+.panel-container{
+  display:flex;
+  width:100%;
+}
+nav{
+  width:220px;
+  background:#12192e;
+  padding-top:20px;
+  min-height:100vh;
+}
+nav button{
+  width:100%;
+  background:none;
+  border:none;
+  color:var(--accent);
+  padding:15px;
+  text-align:left;
+  cursor:pointer;
+}
+nav button:hover, nav button.active{
+  background:#1f2e4d;
+  color:#55f;
+}
+.content{
+  flex:1;
+  padding:30px;
+}
+.section{display:none;}
+.section.active{display:block;}
+.card{
+  background:var(--card);
+  padding:20px;
+  border-radius:10px;
+  margin-bottom:20px;
+}
+table{width:100%;border-collapse:collapse;color:var(--text);}
+th, td{padding:10px;border-bottom:1px solid #334;}
+</style>
+</head>
+<body>
+
+<!-- Login -->
+<div class="login-page active" id="loginPage">
+  <div class="login-box">
+    <h2>AsitPvp Giriş</h2>
+    <input type="text" id="username" placeholder="Kullanıcı Adı" />
+    <button class="btn" onclick="login()">Giriş Yap</button>
+    <p id="loginError" style="color:red; display:none;">Hatalı giriş! Lütfen tekrar deneyin.</p>
+  </div>
+</div>
+
+<!-- Panel -->
+<div class="panel-page" id="panelPage">
+  <div class="panel-container">
+    <nav>
+      <button class="active" data-target="dashboard">🏠 Ana Sayfa</button>
+      <button data-target="basvurular">📝 Başvurular</button>
+      <button data-target="kredi">💸 Kredi Transferi</button>
+      <button onclick="logout()">🚪 Çıkış</button>
+    </nav>
+    <div class="content">
+      <div class="section active" id="dashboard">
+        <div class="card"><h3>Hoş geldin, admin!</h3></div>
+      </div>
+      <div class="section" id="basvurular">
+        <div class="card">
+          <h3>Başvurular</h3>
+          <table>
+            <thead><tr><th>Oyuncu</th><th>Yetki</th><th>Açıklama</th><th>İşlem</th></tr></thead>
+            <tbody id="basvuruListesi"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="section" id="kredi">
+        <div class="card">
+          <h3>Kredi Transferi</h3>
+          <input type="text" id="krediOyuncu" placeholder="Oyuncu adı">
+          <input type="number" id="krediMiktar" placeholder="Kredi miktarı">
+          <button class="btn" onclick="krediGonder()">Kredi Gönder</button>
+          <p id="krediSonuc" style="color:lime;"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Login
+function login(){
+  const user = document.getElementById("username").value.trim();
+  if(user.toLowerCase() === "iemre"){
+    document.getElementById("loginPage").classList.remove("active");
+    document.getElementById("panelPage").classList.add("active");
+    guncelleBasvurular();
+  } else {
+    document.getElementById("loginError").style.display="block";
+  }
+}
+
+// Logout
+function logout(){location.reload();}
+
+// Panel sekme switch
+document.querySelectorAll("nav button[data-target]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelectorAll(".section").forEach(sec=>sec.classList.remove("active"));
+    document.getElementById(btn.dataset.target).classList.add("active");
+    if(btn.dataset.target==="basvurular") guncelleBasvurular();
+  });
+});
+
+// AJAX fonksiyonları
+function guncelleBasvurular(){
+  fetch("/basvurular")
+    .then(r=>r.json())
+    .then(data=>{
+      const liste = document.getElementById("basvuruListesi");
+      liste.innerHTML="";
+      data.forEach(b=>{
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${b.ad}</td><td>${b.yetki}</td><td>${b.aciklama}</td>
+          <td>
+            <button onclick='onayla("${b.ad}")'>Onayla</button>
+            <button onclick='reddet("${b.ad}")' style='background:red;'>Reddet</button>
+          </td>`;
+        liste.appendChild(tr);
+      });
+    });
+}
+
+function onayla(ad){
+  fetch(`/basvuru/${ad}`,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({action:"onayla"})
+  }).then(()=>guncelleBasvurular());
+}
+
+function reddet(ad){
+  fetch(`/basvuru/${ad}`,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({action:"reddet"})
+  }).then(()=>guncelleBasvurular());
+}
+
+function krediGonder(){
+  const oyuncu = document.getElementById("krediOyuncu").value.trim();
+  const miktar = parseInt(document.getElementById("krediMiktar").value);
+  if(!oyuncu || !miktar){alert("Bilgileri eksiksiz gir"); return;}
+  fetch("/kredi",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({oyuncu,miktar})
+  })
+  .then(r=>r.json())
+  .then(data=>{
+    document.getElementById("krediSonuc").innerText=`${oyuncu} adlı oyuncuya ${miktar} kredi gönderildi. Yeni bakiye: ${data.bakiye}`;
+  });
+}
+</script>
+
+</body>
+</html>
